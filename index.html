@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CINEMANGALAM | Luxury Wedding Cinema</title>
+    
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Montserrat:wght@100;300;400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --pure-black: #000000;
+            --gold: #D9C5B2; 
+            --gold-bright: #E5D5C5;
+            --white: #ffffff;
+            --font-clean: 'Montserrat', sans-serif;
+            --font-royal: 'Cinzel', serif;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { background: var(--pure-black); color: var(--white); font-family: var(--font-clean); overflow-x: hidden; width: 100%; }
+        a { text-decoration: none !important; color: inherit !important; }
+
+        /* --- MAGIC INTRO --- */
+        #magic-intro { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: #000; }
+        .intro-container { text-align: center; z-index: 10001; }
+        .intro-logo-text { font-family: var(--font-royal); font-size: 1.5rem; letter-spacing: 12px; color: var(--gold); opacity: 0; transform: translateY(20px); animation: revealText 1.5s forwards 0.5s; }
+        .intro-line { width: 0; height: 1px; background: var(--gold); margin: 20px auto; animation: growLine 1s forwards 1s; }
+        @keyframes revealText { to { opacity: 1; transform: translateY(0); } }
+        @keyframes growLine { to { width: 150px; } }
+        .shutter { position: absolute; left: 0; width: 100%; height: 50.1%; background: #000; transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1); }
+        .shutter-top { top: 0; } .shutter-bottom { bottom: 0; }
+        body.loaded #magic-intro .shutter-top { transform: translateY(-100%); }
+        body.loaded #magic-intro .shutter-bottom { transform: translateY(100%); }
+        body.loaded #magic-intro .intro-container { opacity: 0; transition: 0.8s; visibility: hidden; }
+
+        /* --- NAV --- */
+        nav { position: fixed; top: 0; width: 100%; padding: 30px 6%; display: flex; justify-content: space-between; align-items: center; z-index: 900; transition: 0.5s; }
+        nav.scrolled { background: rgba(0,0,0,0.95); padding: 15px 6%; border-bottom: 1px solid rgba(217, 197, 178, 0.1); }
+        .logo { font-family: var(--font-royal); font-size: 1.1rem; letter-spacing: 4px; font-weight: 700; }
+        .logo span { color: var(--gold); }
+        .nav-links a { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; margin-left: 30px; opacity: 0.6; }
+        .nav-links a:hover { opacity: 1; color: var(--gold) !important; }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+        .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: 2s; z-index: 1; transform: scale(1.1); }
+        .slide-bg.active { opacity: 0.6; transform: scale(1); }
+        .hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle, transparent 20%, #000 100%); z-index: 2; }
+        .hero-content { position: relative; z-index: 10; max-width: 900px; padding: 0 20px; }
+        .hero-content h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 9vw, 6.5rem); font-weight: 300; font-style: italic; line-height: 1.1; margin-bottom: 40px; }
+        .btn-gold { padding: 18px 45px; border: 1px solid var(--gold); color: #fff; font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; background: transparent; cursor: pointer; transition: 0.4s; display: inline-block; }
+        .btn-gold:hover { background: var(--gold); color: #000; }
+
+        /* --- ABOUT --- */
+        .about { padding: 120px 6%; background: #030303; text-align: center; }
+        .about-inner { max-width: 800px; margin: 0 auto; }
+        .about h2 { font-family: var(--font-royal); color: var(--gold); letter-spacing: 5px; margin-bottom: 20px; }
+        .about p { font-family: var(--font-serif); font-size: 1.3rem; color: #888; line-height: 1.8; font-style: italic; }
+
+        /* --- SERVICES --- */
+        .services { padding: 100px 6%; background: #000; }
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-family: var(--font-royal); font-size: 1.8rem; letter-spacing: 8px; color: var(--gold); text-transform: uppercase; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .s-box { background: #080808; padding: 45px 25px; border: 1px solid #111; transition: 0.4s; text-align: center; cursor: pointer; display: block; }
+        .s-box:hover { border-color: var(--gold); transform: translateY(-10px); background: #0c0c0c; }
+        .s-box i { font-size: 1.8rem; color: var(--gold); margin-bottom: 20px; }
+        .s-box h3 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 12px; color: var(--gold-bright); }
+        .s-box p { font-size: 0.75rem; color: #666; line-height: 1.6; }
+
+        /* --- GALLERY --- */
+        .gallery-container { padding: 80px 2%; background: #050505; }
+        .masonry { column-count: 4; column-gap: 15px; }
+        .masonry-item { break-inside: avoid; margin-bottom: 15px; overflow: hidden; border: 1px solid #1a1a1a; }
+        .masonry-item img { width: 100%; display: block; transition: 0.7s; filter: brightness(0.8); }
+        .masonry-item:hover img { transform: scale(1.05); filter: brightness(1); }
+
+        /* --- REVIEWS --- */
+        .reviews { padding: 100px 6%; background: #000; }
+        .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .r-card { background: #060606; padding: 40px; border-top: 1px solid var(--gold); }
+        .r-card p { font-family: var(--font-serif); font-style: italic; color: #999; font-size: 1.2rem; margin-bottom: 20px; }
+        .r-card span { font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+
+        /* --- BIG FOOTER --- */
+        footer { padding: 100px 6% 40px; background: #020202; border-top: 1px solid rgba(217, 197, 178, 0.1); }
+        .f-grid { display: grid; grid-template-columns: 2fr 1fr 1.2fr 1fr; gap: 50px; margin-bottom: 60px; }
+        .f-col h2 { font-family: var(--font-royal); letter-spacing: 4px; color: var(--gold); margin-bottom: 25px; }
+        .f-col p { font-size: 0.85rem; color: #555; line-height: 1.7; }
+        .f-title { color: var(--gold); letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 25px; text-transform: uppercase; }
+        .f-links li { list-style: none; margin-bottom: 12px; font-size: 0.75rem; color: #777; text-transform: uppercase; }
+        .f-links a:hover { color: var(--gold); }
+        .social-box { margin-top: 30px; display: flex; gap: 20px; }
+        .social-box i { font-size: 1.3rem; color: var(--gold); }
+        .f-bottom { border-top: 1px solid #111; padding-top: 40px; text-align: center; }
+        .f-bottom p { font-size: 0.6rem; color: #222; letter-spacing: 5px; text-transform: uppercase; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 1024px) { .masonry { column-count: 3; } .f-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { .masonry { column-count: 2; } .f-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+        
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <!-- Magic Intro -->
+    <div id="magic-intro">
+        <div class="shutter shutter-top"></div>
+        <div class="intro-container">
+            <div class="intro-logo-text">CINEMANGALAM</div>
+            <div class="intro-line"></div>
+            <p style="letter-spacing: 5px; font-size: 0.5rem; color: #555;">PREMIUM • LUXURY • CINEMA</p>
+        </div>
+        <div class="shutter shutter-bottom"></div>
+    </div>
+
+    <!-- Nav -->
+    <nav id="navbar">
+        <a href="#" class="logo">CINE<span>MANGALAM</span></a>
+        <div class="nav-links">
+            <a href="#about">Studio</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero (Vibrant Colourful Images) -->
+    <section class="hero">
+        <div class="slide-bg active" style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=2000');"></div>
+        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2000');"></div>
+        <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <span style="letter-spacing: 10px; font-size: 0.6rem; color: var(--gold); display: block; margin-bottom: 20px;">ESTABLISHED 2016 • 105+ WEDDINGS</span>
+            <h1>Artistry in Every Frame.</h1>
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20I%20want%20to%20reserve%20a%20date%20for%20my%20wedding." class="btn-gold">Reserve Your Date</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-inner" data-aos="fade-up">
+            <h2>THE STUDIO</h2>
+            <p>Working since 2016, CineMangalam has documented over 105+ love stories. We strive to give you the perfect visual legacy, blending modern cinematography with timeless emotions.</p>
+        </div>
+    </section>
+
+    <!-- Services (16 Customised Clickable) -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>THE SIGNATURE SUITE</h2>
+        </div>
+        <div class="service-grid">
+            <!-- 1 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20I%20am%20interested%20in%20Wedding%20Cinema%20services." class="s-box" data-aos="fade-up">
+                <i class="fas fa-video"></i>
+                <h3>Wedding Cinema</h3>
+                <p>Luxury 4K films with cinematic storytelling.</p>
+            </a>
+            <!-- 2 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20I%20want%20to%20know%20more%20about%20Candid%20Photography." class="s-box" data-aos="fade-up">
+                <i class="fas fa-heart"></i>
+                <h3>Candid Artistry</h3>
+                <p>Pure, unscripted emotions captured naturally.</p>
+            </a>
+            <!-- 3 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20I%20want%20to%20book%20a%20Pre-Wedding%20shoot." class="s-box" data-aos="fade-up">
+                <i class="fas fa-camera"></i>
+                <h3>Pre-Wedding</h3>
+                <p>Artistic conceptual shoots at exotic locations.</p>
+            </a>
+            <!-- 4 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20I%20am%20interested%20in%20Luxury%20Albums." class="s-box" data-aos="fade-up">
+                <i class="fas fa-book-open"></i>
+                <h3>Elite Albums</h3>
+                <p>Handcrafted museum-grade luxury photo books.</p>
+            </a>
+            <!-- 5 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Drone%20Cinematography." class="s-box" data-aos="fade-up">
+                <i class="fas fa-helicopter"></i>
+                <h3>Drone Cinema</h3>
+                <p>Breathtaking aerial views of your celebration.</p>
+            </a>
+            <!-- 6 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Live%20Streaming." class="s-box" data-aos="fade-up">
+                <i class="fas fa-broadcast-tower"></i>
+                <h3>Live Streaming</h3>
+                <p>Broadcast your wedding globally in HD.</p>
+            </a>
+            <!-- 7 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20interested%20in%20Maternity%20Photography." class="s-box" data-aos="fade-up">
+                <i class="fas fa-female"></i>
+                <h3>Maternity Art</h3>
+                <p>Celebrating the grace of motherhood.</p>
+            </a>
+            <!-- 8 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Baby%20Portraits." class="s-box" data-aos="fade-up">
+                <i class="fas fa-baby"></i>
+                <h3>Baby Portraits</h3>
+                <p>Fine-art sessions for your little ones.</p>
+            </a>
+            <!-- 9 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20interested%20in%20Destination%20Wedding%20coverage." class="s-box" data-aos="fade-up">
+                <i class="fas fa-plane"></i>
+                <h3>Destination</h3>
+                <p>Global coverage for your grand wedding.</p>
+            </a>
+            <!-- 10 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Fashion%20Shoots." class="s-box" data-aos="fade-up">
+                <i class="fas fa-star"></i>
+                <h3>Fashion Shoots</h3>
+                <p>Professional editorial style portfolios.</p>
+            </a>
+            <!-- 11 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Corporate%20Events." class="s-box" data-aos="fade-up">
+                <i class="fas fa-briefcase"></i>
+                <h3>Corporate Galas</h3>
+                <p>High-end event documentation for brands.</p>
+            </a>
+            <!-- 12 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20interested%20in%20Same%20Day%20Edit." class="s-box" data-aos="fade-up">
+                <i class="fas fa-bolt"></i>
+                <h3>Same Day Edit</h3>
+                <p>Watch your wedding highlights during reception.</p>
+            </a>
+            <!-- 13 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Engagement%20Films." class="s-box" data-aos="fade-up">
+                <i class="fas fa-ring"></i>
+                <h3>Engagement</h3>
+                <p>Documenting the start of your journey.</p>
+            </a>
+            <!-- 14 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Slow%20Mo%20Video%20Booth." class="s-box" data-aos="fade-up">
+                <i class="fas fa-play"></i>
+                <h3>Video Booth</h3>
+                <p>Interactive slow-motion fun for guests.</p>
+            </a>
+            <!-- 15 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20inquiry%20for%20Post%20Wedding%20Session." class="s-box" data-aos="fade-up">
+                <i class="fas fa-glass-cheers"></i>
+                <h3>Post-Wedding</h3>
+                <p>Romantic intimate portraits after the big day.</p>
+            </a>
+            <!-- 16 -->
+            <a href="https://wa.me/917717774854?text=Hi%20CineMangalam,%20interested%20in%20Fine%20Art%20Prints." class="s-box" data-aos="fade-up">
+                <i class="fas fa-image"></i>
+                <h3>Fine Art Print</h3>
+                <p>Large scale canvas and gallery decor.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery (Vibrant Indian Wedding Focus) -->
+    <section class="gallery-container" id="gallery">
+        <div class="masonry" data-aos="fade-up">
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1512101176959-c557f3516787?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=600"></div>
+            <!-- Additional 10 photos -->
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1595152452543-e5fe75eef657?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1529636760656-e09199391b12?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1522673607200-164848efeea1?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1513274815586-419020d91d1e?q=80&w=600"></div>
+            <div class="masonry-item"><img src="https://images.unsplash.com/photo-1541250848049-b4f71413cc30?q=80&w=600"></div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="r-grid">
+            <div class="r-card" data-aos="fade-up">
+                <p>"CineMangalam captured our wedding like a high-end Bollywood movie. Absolute luxury!"</p>
+                <span>— Rohan & Sneha</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Working with them since 2017. Their growth and quality are unmatched."</p>
+                <span>— Dr. Malhotra</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"The album is a masterpiece. Worth every penny for the memories."</p>
+                <span>— Ananya & Kabir</span>
+            </div>
+            <div class="r-card" data-aos="fade-up">
+                <p>"Breathtaking drone shots! It gave our destination wedding a grand feel."</p>
+                <span>— Arjun Singh</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Big Footer -->
+    <footer id="contact">
+        <div class="f-grid">
+            <div class="f-col">
+                <h2>CINE<span>MANGALAM</span></h2>
+                <p>Preserving your legacy of love since 2016. Boutique studio specializing in luxury wedding cinema and artistic photography across India and worldwide.</p>
+                <div class="social-box">
+                    <a href="https://www.facebook.com/cinemangalambypseudo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="f-col">
+                <h4 class="f-title">Navigation</h4>
+                <ul class="f-links">
+                    <li><a href="#about">Studio Profile</a></li>
+                    <li><a href="#services">The Suite</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h4 class="f-title">Contact Us</h4>
+                <ul class="f-links">
+                    <li><a href="tel:+917717774854">+91 77177 74854</a></li>
+                    <li><a href="mailto:cinemangalam@gmail.com">cinemangalam@gmail.com</a></li>
+                    <li>Global Coverage • India Based</li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h4 class="f-title">Speciality</h4>
+                <ul class="f-links">
+                    <li>Cinematic 4K</li>
+                    <li>Candid Art</li>
+                    <li>Luxury Albums</li>
+                    <li>Drone Films</li>
+                </ul>
+            </div>
+        </div>
+        <div class="f-bottom">
+            <p>© 2026 CINEMANGALAM | SINCE 2016 | ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <!-- WA Float -->
+    <a href="https://wa.me/917717774854" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp" style="color:white; font-size: 2rem;"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-bg');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        window.addEventListener('load', () => { 
+            setTimeout(() => { 
+                document.body.classList.add('loaded');
+                setTimeout(() => { document.getElementById('magic-intro').style.display = 'none'; }, 1200);
+            }, 2500); 
+        });
+
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        };
+    </script>
+</body>
+</html>
